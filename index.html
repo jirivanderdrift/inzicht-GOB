@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tijdlijn — Natuur, Water, Landbouw en Bos</title>
+  <title>Tijdlijn — Natuur, Water, Extensivering Landbouw en Bos</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     body {
@@ -54,7 +54,7 @@
     .chart-wrap {
       position: relative;
       width: 100%;
-      height: 860px;
+      height: 720px;
     }
   </style>
 </head>
@@ -68,13 +68,14 @@
 
   <script>
     const START_JAAR = 2014;
-    const EINDE_JAAR = 2030;
+    const EINDE_JAAR = 2030.9;
+    const AS_MAX = EINDE_JAAR; // laatste jaarkolom (2030.9) loopt van 2030.9 t/m 2031
     const NU_JAAR = 2026.9;
 
     const THEMA_KLEUREN = {
       "Natuur": "#15803d",
       "Water": "#0284c7",
-      "Landbouw": "#92400e",
+      "Extensivering Landbouw": "#92400e",
       "Bos": "#7c3aed"
     };
 
@@ -82,7 +83,9 @@
       "Pnb / Algemeen": "#475569",
       "GOB": "#0f766e",
       "Programma Natuur": "#1d4ed8",
-      "ALG GGA": "#b45309"
+      "ALG GGA": "#b45309",
+      "Landbouw": "#a16207",
+      "Landschap": "#0e7490"
     };
 
     const PRODUCTIECIJFERS = {
@@ -102,31 +105,65 @@
     };
 
     const ITEMS = [
-      { id: 1, naam: "PAS", groep: "Pnb / Algemeen", thema: "Natuur", start: 2015, eind: 2026, toelichting: "Programmatische Aanpak Stikstof (PAS)" },
-      { id: 2, naam: "Verkoop natuurgrond", groep: "GOB", thema: "Natuur", start: 2016, eind: 2030, toelichting: "Verkoop Categorie 1, 2 en 3" },
-      { id: 3, naam: "Aankoop ruilgronden en gebouwen", groep: "GOB", thema: "Natuur", start: 2019, eind: 2026, toelichting: "Aankoop gronden/gebieden" },
-      { id: 4, naam: "Herplantplicht", groep: "GOB", thema: "Bos", start: 2027, eind: 2028, toelichting: "Herplantplicht" },
-      { id: 5, naam: "EVZ", groep: "GOB", thema: "Water", start: 2014, eind: 2030, toelichting: "Ecologische verbindingszone" },
-      { id: 6, naam: "Rnnb", groep: "GOB", thema: "Natuur", start: 2014, eind: 2030, toelichting: "Realisatie Natuurnetwerk" },
-      { id: 7, naam: "Afloop pacht", groep: "GOB", thema: "Natuur", start: 2023, eind: 2028, toelichting: "Afloop pacht" },
-      { id: 8, naam: "Pnnb", groep: "GOB", thema: "Natuur", start: 2014, eind: 2022, toelichting: "Plan Natuurnetwerk" },
-      { id: 9, naam: "Onnb", groep: "GOB", thema: "Landbouw", start: 2014, eind: 2022, toelichting: "Ontwikkelopgave / landbouw binnen GOB" },
-      { id: 10, naam: "Herbegrenzen (GOB)", groep: "GOB", thema: "Landbouw", start: 2014, eind: 2020, toelichting: "Herbegrenzen" },
-      { id: 11, naam: "Nieuwe realistische strategie natuur", groep: "Programma Natuur", thema: "Natuur", start: 2027, eind: 2030, toelichting: "Nieuwe realistische strategie natuur" },
-      { id: 12, naam: "MOKS", groep: "Programma Natuur", thema: "Water", start: 2022, eind: 2027, toelichting: "MOKS" },
-      { id: 13, naam: "MOHS + Realisatie ovk", groep: "Programma Natuur", thema: "Water", start: 2027, eind: 2030, toelichting: "MOHS + Realisatie overeenkomst" },
-      { id: 14, naam: "LPN1", groep: "Programma Natuur", thema: "Natuur", start: 2021, eind: 2026, toelichting: "Eerste LPN-periode" },
-      { id: 15, naam: "LPN2", groep: "Programma Natuur", thema: "Natuur", start: 2024, eind: 2030, toelichting: "Tweede LPN-periode" },
-      { id: 16, naam: "GGA", groep: "ALG GGA", thema: "Natuur", start: 2021, eind: 2025, toelichting: "GGA" },
-      { id: 17, naam: "BPLG", groep: "ALG GGA", thema: "Landbouw", start: 2022, eind: 2024, toelichting: "BPLG" },
-      { id: 18, naam: "ALG / ALG 2.0", groep: "ALG GGA", thema: "Landbouw", start: 2025, eind: 2028.5, toelichting: "ALG / ALG 2.0" },
-      { id: 19, naam: "Grond voor Graasdierhouderij", groep: "ALG GGA", thema: "Landbouw", start: 2023, eind: 2026, toelichting: "Grond voor Graasdierhouderij" },
-      { id: 20, naam: "Herwaarderingsregeling", groep: "ALG GGA", thema: "Landbouw", start: 2026, eind: 2030, toelichting: "Herwaarderingsregeling" },
-      { id: 21, naam: "Versnellingsgebieden", groep: "Pnb / Algemeen", thema: "Natuur", start: 2025, eind: 2030, toelichting: "Vijf Versnellingsgebieden" },
-      { id: 22, naam: "Stika", groep: "Pnb / Algemeen", thema: "Natuur", start: 2014, eind: 2022, toelichting: "Stika regeling" },
-      { id: 23, naam: "Stila", groep: "Pnb / Algemeen", thema: "Natuur", start: 2022, eind: 2025, toelichting: "Stila regeling" },
-      { id: 24, naam: "Stila 2.0", groep: "Pnb / Algemeen", thema: "Natuur", start: 2025, eind: 2030, toelichting: "Stila 2.0 regeling" }
+      { naam: "Verkoop natuurgrond", groep: "GOB", thema: "Natuur", start: 2016, eind: 2030.9, toelichting: "Verkoop Categorie 1, 2 en 3" },
+      { naam: "Aankoop ruilgronden en gebouwen", groep: "GOB", thema: "Natuur", start: 2019, eind: 2026.9, toelichting: "Aankoop ruilgronden en gebouwen" },
+      { naam: "Herplantplicht", groep: "GOB", thema: "Bos", start: 2027, eind: 2028, toelichting: "Project Brabantse Bossenbank / Herplantplicht" },
+      { naam: "Ecologische Verbindingszones", groep: "GOB", thema: "Water", start: 2014, eind: 2030.8, toelichting: "Ecologische verbindingszones" },
+      { naam: "Rijksdeel Natuurnetwerk", groep: "GOB", thema: "Natuur", start: 2014, eind: 2030.8, toelichting: "Realisatie Natuurnetwerk rijksdeel" },
+      { naam: "Afloop reguliere pacht", groep: "GOB", thema: "Natuur", start: 2023, eind: 2028, toelichting: "Project en subsidiemogelijkheden afloop reguliere pacht" },
+      { naam: "Provinciaal deel Natuurnetwerk", groep: "GOB", thema: "Natuur", start: 2014, eind: 2022, toelichting: "Realisatie Natuurnetwerk provinciaaldeel" },
+      { naam: "Ondernemend Natuurnetwerk Brabant", groep: "GOB", thema: "Extensivering Landbouw", start: 2014, eind: 2022, toelichting: "Realisatie van het Ondernemend Natuurnetwerk Brabant wat een mengvorm is tussen Natuur en ondernemen" },
+      { naam: "Herbegrenzen NNB", groep: "GOB", thema: "Natuur", start: 2014, eind: 2020, toelichting: "Herbegrenzen" },
+      { naam: "Kavelruil", groep: "GOB", thema: "Extensivering Landbouw", start: 2014, eind: 2020, toelichting: "Kavelruil subsidie in combinatie met begeleiden en projectbegeleiding" },
+      { naam: "Nieuwe realisatiestrategie natuur", groep: "Programma Natuur", thema: "Natuur", start: 2026.5, eind: 2030.9, toelichting: "Nieuwe realisatiestrategie natuur" },
+      { naam: "Boscompensatieregeling", groep: "Programma Natuur", thema: "Bos", start: 2024, eind: 2028, toelichting: "Bosrealisatie buiten NNN ter compensatie van N2000 herstelmaatregelen" },
+      { naam: "MOKS", groep: "Programma Natuur", thema: "Water", start: 2022, eind: 2027, toelichting: "MOKS" },
+      { naam: "MOKS + Realisatie ovk", zelfdeRij: true, groep: "Programma Natuur", thema: "Water", start: 2027, eind: 2030.9, toelichting: "MOKS + Realisatie overeenkomst" },
+      { naam: "PAS", groep: "Programma Natuur", thema: "Natuur", start: 2015, eind: 2025, toelichting: "Programmatische Aanpak Stikstof (PAS)" },
+      { naam: "Versnellingsgebieden", zelfdeRij: true, groep: "Programma Natuur", thema: "Natuur", start: 2025, eind: 2030.9, toelichting: "Vijf Versnellingsgebieden" },
+      { naam: "LPN1", groep: "Programma Natuur", thema: "Natuur", start: 2021, eind: 2026, toelichting: "Eerste LPN-periode" },
+      { naam: "LPN2", groep: "Programma Natuur", thema: "Natuur", start: 2024, eind: 2030.9, toelichting: "Tweede LPN-periode" },
+      { naam: "GGA", groep: "ALG GGA", thema: "Natuur", start: 2021, eind: 2025, toelichting: "Gebiedsgerichte Aanpak van stikstofgevoelige gebieden en omgeving" },
+      { naam: "BPLG", groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2022, eind: 2024, toelichting: "Brabants plan landelijk gebied" },
+      { naam: "ALG", zelfdeRij: true, groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2025, eind: 2026.9, toelichting: "Aanpak landelijk gebied" },
+      { naam: "ALG / ALG 2.0", zelfdeRij: true, groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2027, eind: 2028.5, toelichting: "Aanpak Landelijk gebied" },
+      { naam: "Grond voor Graasdierhouderij", groep: "Landbouw", thema: "Extensivering Landbouw", start: 2023, eind: 2026, toelichting: "Grond voor Graasdierhouderij" },
+      { naam: "Herwaarderingsregeling", zelfdeRij: true, groep: "Landbouw", thema: "Extensivering Landbouw", start: 2026, eind: 2030.9, toelichting: "Herwaarderingsregeling" },
+      { naam: "Stika", groep: "Landschap", thema: "Natuur", start: 2014, eind: 2022, toelichting: "Stika regeling" },
+      { naam: "Stila", zelfdeRij: true, groep: "Landschap", thema: "Natuur", start: 2022, eind: 2025, toelichting: "Stila regeling" },
+      { naam: "Stila 2.0", zelfdeRij: true, groep: "Landschap", thema: "Natuur", start: 2025, eind: 2030.9, toelichting: "Stila 2.0 regeling" }
     ];
+
+    // id en rij worden automatisch bepaald uit de volgorde van ITEMS.
+    // - id: volgnummer in de tabel (hoeft dus nooit meer handmatig aangepast te worden)
+    // - zelfdeRij: true  => dit item staat achter het vorige item op dezelfde rij
+    //   (moet dezelfde groep hebben en mag niet overlappen met het vorige item)
+    let AANTAL_RIJEN = 0;
+    ITEMS.forEach((item, idx) => {
+      item.id = idx + 1;
+      if (!(item.zelfdeRij && idx > 0)) AANTAL_RIJEN++;
+      item.rij = AANTAL_RIJEN - 1;
+    });
+
+    // Controle op fouten in de tabel (zie console)
+    (function valideerItems() {
+      ITEMS.forEach((item, idx) => {
+        if (!THEMA_KLEUREN[item.thema]) console.warn(`ITEMS: onbekend thema "${item.thema}" bij "${item.naam}"`);
+        if (!GROEP_KLEUREN[item.groep]) console.warn(`ITEMS: groep "${item.groep}" ontbreekt in GROEP_KLEUREN ("${item.naam}")`);
+        if (Number(item.eind) <= Number(item.start)) console.warn(`ITEMS: eind <= start bij "${item.naam}"`);
+        const prev = ITEMS[idx - 1];
+        if (prev && prev.rij === item.rij) {
+          if (prev.groep !== item.groep) console.warn(`ITEMS: "${prev.naam}" en "${item.naam}" staan op één rij maar hebben een andere groep`);
+          if (Number(item.start) < Number(prev.eind)) console.warn(`ITEMS: "${prev.naam}" (t/m ${prev.eind}) en "${item.naam}" (vanaf ${item.start}) overlappen op één rij`);
+        }
+      });
+    })();
+
+    function formatJaar(j) {
+      if (Number.isInteger(j)) return String(j);
+      const f = j - Math.floor(j);
+      return f >= 0.8 ? `eind ${Math.floor(j)}` : `medio ${Math.floor(j)}`;
+    }
 
     function hexToRgba(hex, alpha) {
       const clean = hex.replace("#", "");
@@ -221,15 +258,15 @@
 
         // Groepskaders tekenen
         const groepenBlokken = [];
-        ITEMS.forEach((item, idx) => {
+        ITEMS.forEach((item) => {
           const prev = groepenBlokken[groepenBlokken.length - 1];
-          if (prev && prev.groep === item.groep && prev.endIndex === idx - 1) {
-            prev.endIndex = idx;
+          if (prev && prev.groep === item.groep && item.rij - prev.endIndex <= 1) {
+            prev.endIndex = item.rij;
           } else {
             groepenBlokken.push({
               groep: item.groep,
-              startIndex: idx,
-              endIndex: idx
+              startIndex: item.rij,
+              endIndex: item.rij
             });
           }
         });
@@ -238,7 +275,7 @@
         groepenBlokken.forEach((blok) => {
           const yTop = yScale.getPixelForValue(blok.startIndex) - 14;
           const yBottom = yScale.getPixelForValue(blok.endIndex) + 14;
-          const xLeft = chartArea.left + 4;
+          const xLeft = chartArea.left - 136;
           const xRight = chartArea.right - 4;
           const kaderKleur = GROEP_KLEUREN[blok.groep] || "#64748b";
 
@@ -254,9 +291,9 @@
           ctx.setLineDash([]);
           ctx.font = "600 11px system-ui, -apple-system, sans-serif";
           ctx.fillStyle = kaderKleur;
-          ctx.textAlign = "right";
-          ctx.textBaseline = "top";
-          ctx.fillText(blok.groep, xRight - 8, yTop + 4);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(blok.groep, xLeft + 8, (yTop + yBottom) / 2);
         });
         ctx.restore();
       },
@@ -284,13 +321,13 @@
           if (eindVal <= startVal) return;
 
           const basisKleur = THEMA_KLEUREN[item.thema] || "#64748b";
-          const xStart = xScale.getPixelForValue(startVal);
-          const xEnd = xScale.getPixelForValue(eindVal);
+          const xStart = xScale.getPixelForValue(startVal) + 1;
+          const xEnd = xScale.getPixelForValue(eindVal) - 1;
 
           // Deel 1: vóór "Nu"
           if (startVal < NU_JAAR) {
             const preEndVal = Math.min(eindVal, NU_JAAR);
-            const xPreEnd = xScale.getPixelForValue(preEndVal);
+            const xPreEnd = preEndVal === eindVal ? xEnd : xScale.getPixelForValue(preEndVal);
             const wPre = Math.max(2, xPreEnd - xStart);
             const eindigtVoorEinde = hasExplicitEnd && rawEndVal < EINDE_JAAR && eindVal <= preEndVal;
 
@@ -314,7 +351,7 @@
           // Deel 2: vanaf "Nu" (stippellijn + 50% vulling)
           if (eindVal > NU_JAAR) {
             const postStartVal = Math.max(startVal, NU_JAAR);
-            const xPostStart = xScale.getPixelForValue(postStartVal);
+            const xPostStart = postStartVal === startVal ? xStart : xScale.getPixelForValue(postStartVal);
             const wPost = Math.max(2, xEnd - xPostStart);
 
             const heeftEindStreep = hasExplicitEnd && rawEndVal < EINDE_JAAR;
@@ -405,14 +442,22 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#334155";
-        ctx.fillText("Realisatie per jaar", chartArea.left, row1Top + rowHeight / 2);
-        ctx.fillText("Beschikkingen per jaar", chartArea.left, row2Top + rowHeight / 2);
+        ctx.fillText("Realisatie per jaar", chartArea.left - 136, row1Top + rowHeight / 2);
+        ctx.fillText("Beschikkingen per jaar", chartArea.left - 136, row2Top + rowHeight / 2);
 
         for (let jaar = START_JAAR; jaar <= EINDE_JAAR; jaar++) {
-          const xLeft = xScale.getPixelForValue(jaar - 0.45);
-          const xRight = xScale.getPixelForValue(jaar + 0.45);
+          // Jaar Y loopt van de gridlijn Y tot de gridlijn Y+1 (zelfde as als de balken)
+          const xLeft = xScale.getPixelForValue(jaar) + 1;
+          const xRight = xScale.getPixelForValue(jaar + 1) - 1;
           const celBreedte = Math.max(12, xRight - xLeft);
-          const xCenter = xScale.getPixelForValue(jaar);
+          const xCenter = (xLeft + xRight) / 2;
+
+          // Jaartal gecentreerd onder de kolom
+          ctx.fillStyle = "#64748b";
+          ctx.font = "500 12px system-ui, -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(jaar), xCenter, chartArea.bottom + 13);
           const dataJaar = PRODUCTIECIJFERS[jaar];
 
           // Rij 1: Realisatie per jaar
@@ -452,10 +497,10 @@
     new Chart(ctx, {
       type: "bar",
       data: {
-        labels: ITEMS.map(i => i.naam),
+        labels: Array.from({ length: AANTAL_RIJEN }, (_, i) => String(i)),
         datasets: [{
           label: "Periode",
-          data: ITEMS.map(i => [i.start, i.eind ?? EINDE_JAAR]),
+          data: ITEMS.map(i => ({ x: [i.start, i.eind ?? EINDE_JAAR], y: String(i.rij) })),
           backgroundColor: "rgba(0,0,0,0)",
           borderWidth: 0
         }]
@@ -468,17 +513,18 @@
         layout: {
           padding: {
             top: 22,
-            right: 16,
+            left: 140,
+            right: 40,
             bottom: 84
           }
         },
         scales: {
           x: {
             min: START_JAAR,
-            max: EINDE_JAAR,
+            max: AS_MAX,
             ticks: {
               stepSize: 1,
-              callback: (val) => Number.isInteger(val) ? String(val) : ""
+              display: false
             },
             grid: {
               color: "#e2e8f0"
@@ -501,12 +547,12 @@
             callbacks: {
               title: (items) => {
                 const item = ITEMS[items[0].dataIndex];
-                return `${item.naam} (${item.groep})`;
+                return `${item.id}. ${item.naam} (${item.groep})`;
               },
               label: (ctx) => {
                 const item = ITEMS[ctx.dataIndex];
-                const eindLabel = item.eind === EINDE_JAAR ? "2030+" : item.eind;
-                return `${item.start} – ${eindLabel} | Thema: ${item.thema}`;
+                const eindLabel = item.eind === EINDE_JAAR ? "2030+" : formatJaar(Number(item.eind));
+                return `${formatJaar(Number(item.start))} – ${eindLabel} | Thema: ${item.thema}`;
               },
               afterLabel: (ctx) => {
                 const item = ITEMS[ctx.dataIndex];
