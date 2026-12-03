@@ -18,6 +18,27 @@
       max-width: 1360px;
       margin: 0 auto;
     }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .schema-knop {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: #064e3b;
+      color: #ffffff;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .schema-knop:hover {
+      background-color: #065f46;
+    }
     .legenda {
       display: flex;
       flex-wrap: wrap;
@@ -61,6 +82,12 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <a href="./Schema.html" class="schema-knop">
+        <span>Naar schema</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
     <div id="legenda" class="legenda"></div>
     <div class="chart-wrap">
       <canvas id="tijdlijnCanvas"></canvas>
