@@ -156,10 +156,10 @@
       { naam: "Versnellingsgebieden", zelfdeRij: true, groep: "Programma Natuur", thema: "Natuur", start: 2025, eind: 2030.9, toelichting: "Vijf Versnellingsgebieden tbv versnelde realisatie met onteigening voor herstel N2000 gebieden" },
       { naam: "LPN1", groep: "Programma Natuur", thema: "Natuur", start: 2021, eind: 2026, toelichting: "Eerste Landelijk Programma Natuur (LPN) periode. Dit betreft een SPUK tbv natuurherstel" },
       { naam: "LPN2", groep: "Programma Natuur", thema: "Natuur", start: 2024, eind: 2030.9, toelichting: "Tweede Landelijk Programma Natuur (LPN) periode. Dit betreft een SPUK tbv natuurherstel" },
-      { naam: "GGA", groep: "ALG GGA", thema: "Natuur", start: 2021, eind: 2025, toelichting: "Gebiedsgerichte Aanpak van stikstofgevoelige gebieden en omgeving" },
+      { naam: "GGA", groep: "ALG GGA", thema: "Natuur", start: 2021, eind: 2030.9, toelichting: "Gebiedsgerichte Aanpak van stikstofgevoelige gebieden en omgeving" },
       { naam: "BPLG", groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2022, eind: 2024, toelichting: "Brabants plan landelijk gebied" },
       { naam: "ALG", zelfdeRij: true, groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2025, eind: 2026.9, toelichting: "Aanpak landelijk gebied" },
-      { naam: "ALG / ALG 2.0", zelfdeRij: true, groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2027, eind: 2028.5, toelichting: "Aanpak Landelijk gebied 2.0" },
+      { naam: "ALG / ALG 2.0", zelfdeRij: true, groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2027, eind: 2030.9, toelichting: "Aanpak Landelijk gebied 2.0" },
       { naam: "Kavelruil", groep: "ALG GGA", thema: "Extensivering Landbouw", start: 2022, eind: 2030.9, toelichting: "Kavelruil subsidie" },
       { naam: "bl GvG", groep: "Landbouw", thema: "Extensivering Landbouw", start: 2024, eind: 2025.4, toelichting: "Beleidsregel Grond voor Graasdierhouderij" },      
       { naam: "bl GvE", zelfdeRij: true, groep: "Landbouw", thema: "Extensivering Landbouw", start: 2025.5, eind: 2027.4, toelichting: "Beleidsregel Grond voor Extensivering" },
@@ -478,8 +478,8 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#334155";
-        ctx.fillText("Realisatie per jaar", chartArea.left - 136, row1Top + rowHeight / 2);
-        ctx.fillText("Beschikkingen per jaar", chartArea.left - 136, row2Top + rowHeight / 2);
+        ctx.fillText("Realisatie (ha) per jaar", chartArea.left - 136, row1Top + rowHeight / 2);
+        ctx.fillText("Beschikkingen (aantal) per jaar", chartArea.left - 136, row2Top + rowHeight / 2);
 
         for (let jaar = START_JAAR; jaar <= EINDE_JAAR; jaar++) {
           // Jaar Y loopt van de gridlijn Y tot de gridlijn Y+1 (zelfde as als de balken)
