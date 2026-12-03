@@ -113,7 +113,6 @@
     }
 
     .bol-tekst {
-      font-weight: 700;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
@@ -141,54 +140,54 @@
       subtitel: "Schematische weergave van hoe natuurrealisatie organisatorisch is veranderd",
       panelen: [
         {
-          id: "oorspronkelijk",
-          kop: "Oorspronkelijk principe (ca. 2014–2019)",
+          id: "beginjaren",
+          kop: "Situatie beginjaren",
           voetnoot: "De provincie organiseerde natuurrealisatie via GOB als centrale uitvoeringslijn, samen met de Werkeenheid en de manifestpartners.",
-          kader: { x: 165, y: 20, w: 235, h: 42, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
+          kader: { x: 185, y: 18, w: 365, h: 176, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
           bollen: [
-            { id: "manifestTop", label: ["Manifest-", "partners"], x: 96, y: 112, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
-            { id: "progNatuurTop", label: ["Programma", "Natuur"], x: 268, y: 112, r: 68, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 18 },
-            { id: "mpoRechts", label: ["MPO"], x: 472, y: 156, r: 34, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 15 },
-            { id: "werkeenheid", label: ["Werkeenheid"], x: 102, y: 268, r: 66, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
-            { id: "gob", label: ["GOB"], x: 272, y: 268, r: 70, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 30 },
-            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 235, y: 435, r: 74, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 12 }
+            { id: "manifestTop", label: ["Manifest-", "partners"], x: 88, y: 112, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
+            { id: "progNatuurTop", label: ["Programma", "Natuur"], x: 266, y: 122, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
+            { id: "mpoRechts", label: ["MPO"], x: 468, y: 122, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
+            { id: "werkeenheid", label: ["Werkeenheid"], x: 96, y: 295, r: 64, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
+            { id: "gob", label: ["GOB"], x: 315, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 245, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
             { van: "manifestTop", naar: "progNatuurTop", richting: "enkel", stijl: "dik" },
             { van: "manifestTop", naar: "werkeenheid", richting: "enkel", stijl: "dik" },
-            { van: "progNatuurTop", naar: "werkeenheid", richting: "enkel", stijl: "boog-links" },
+            { van: "progNatuurTop", naar: "werkeenheid", richting: "enkel", stijl: "normaal" },
             { van: "progNatuurTop", naar: "gob", richting: "enkel", stijl: "dik" },
+            { van: "kaderOnder", naar: "gob", richting: "enkel", stijl: "groen-dik" },
+            { van: "gob", naar: "mpoRechts", richting: "dubbel", stijl: "normaal" },
             { van: "werkeenheid", naar: "gob", richting: "dubbel", stijl: "normaal" },
-            { van: "werkeenheid", naar: "natuurmakers", richting: "enkel", stijl: "boog-links" },
-            { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "boog-rechts" }
+            { van: "werkeenheid", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
+            { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "normaal" }
           ]
         },
         {
           id: "huidig",
           kop: "Huidige situatie",
           voetnoot: "De provincie stuurt nu via meerdere afzonderlijke lijnen.",
-          kader: { x: 120, y: 18, w: 345, h: 175, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
+          kader: { x: 135, y: 18, w: 425, h: 215, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
           bollen: [
-            { id: "progNatuur", label: ["Programma", "Natuur"], x: 215, y: 122, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
-            { id: "grondbank", label: ["Brabantse", "Grondbank /", "MPO"], x: 375, y: 122, r: 54, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
-            { id: "gga", label: ["GGA /", "ALG /", "gebiedsteams"], x: 486, y: 145, r: 74, fill: "#dcf5c7", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18 },
-            { id: "realisatiePartners", label: ["Realisatie partners", "(vmg.", "manifestpartners)"], x: 112, y: 252, r: 56, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 12.5 },
-            { id: "waterschappen", label: ["Waterschappen"], x: 205, y: 318, r: 44, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 12 },
-            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 118, y: 398, r: 56, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 13 },
-            { id: "gob", label: ["GOB"], x: 325, y: 285, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
-            { id: "manifest", label: ["Manifest-", "partners"], x: 486, y: 335, r: 54, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
-            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 325, y: 452, r: 66, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18, subSize: 11.5 }
+            { id: "progNatuur", label: ["Programma", "Natuur"], x: 212, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
+            { id: "grondbank", label: ["Brabantse", "Grondbank /", "MPO"], x: 342, y: 132, r: 54, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
+            { id: "gga", label: ["GGA /", "ALG /", "gebiedsteams"], x: 478, y: 145, r: 74, fill: "#dcf5c7", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18 },
+            { id: "realisatiePartners", label: ["Realisatie partners", "(vmg. manifest-", "partners) &", "Waterschappen"], x: 112, y: 278, r: 68, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 12.5 },
+            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 118, y: 425, r: 56, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 13 },
+            { id: "gob", label: ["GOB"], x: 335, y: 315, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 335, y: 462, r: 66, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
             { van: "progNatuur", naar: "gob", richting: "enkel", stijl: "normaal" },
+            { van: "progNatuur", naar: "realisatiePartners", richting: "enkel", stijl: "normaal" },
             { van: "grondbank", naar: "gob", richting: "enkel", stijl: "normaal" },
             { van: "kaderOnder", naar: "gob", richting: "enkel", stijl: "groen-dik" },
             { van: "realisatiePartners", naar: "gob", richting: "enkel", stijl: "normaal" },
-            { van: "groenloket", naar: "natuurmakers", richting: "enkel", stijl: "boog-links" },
+            { van: "gob", naar: "groenloket", richting: "dubbel", stijl: "normaal" },
+            { van: "groenloket", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
             { van: "gga", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
-            { van: "gob", naar: "manifest", richting: "enkel", stijl: "normaal" },
-            { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
-            { van: "natuurmakers", naar: "manifest", richting: "dubbel", stijl: "boog-rechts" }
+            { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "normaal" }
           ]
         }
       ]
@@ -238,7 +237,7 @@
       header.textContent = paneel.kop;
       kaart.appendChild(header);
 
-      const svg = el("svg", { class: "schema-svg", viewBox: "0 0 580 545" });
+      const svg = el("svg", { class: "schema-svg", viewBox: "0 0 580 555" });
       const defs = el("defs", {}, svg);
       maakMarkers(defs);
 
@@ -282,18 +281,7 @@
           eind = randPuntOpCirkel(b2, b1);
         }
 
-        let d;
-        if (lijn.stijl === "boog-links") {
-          const cx = Math.min(start.x, eind.x) - 48;
-          const cy = (start.y + eind.y) / 2;
-          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
-        } else if (lijn.stijl === "boog-rechts") {
-          const cx = Math.max(start.x, eind.x) + 48;
-          const cy = (start.y + eind.y) / 2;
-          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
-        } else {
-          d = `M ${start.x} ${start.y} L ${eind.x} ${eind.y}`;
-        }
+        const d = `M ${start.x} ${start.y} L ${eind.x} ${eind.y}`;
 
         const isGroenDik = lijn.stijl === "groen-dik";
         const isDik = lijn.stijl === "dik";
@@ -356,9 +344,3 @@
   </script>
 </body>
 </html>
-```[cite: 3, 4]
-
-### Verder bijstellen op jouw schets
-Omdat in de Paint-afbeelding enkele pijlen en bollen nog half over elkaar heen vallen (zoals *Waterschappen* bij *Realisatie partners* en de lijnen rond *GOB*), kun je in `SCHEMA_DATA.panelen` makkelijk zelf schuiven met `x`, `y` en `r`, of lijnen in `lijnen` toevoegen/verwijderen[cite: 4].
-
-Wil je nog een specifieke pijl of bol in een van beide panelen anders laten lopen?
