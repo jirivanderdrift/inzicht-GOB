@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bollenschema — Van één uitvoeringslijn naar meerdere sturingslijnen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --groen-donker: #0b4f1f;
+      --tekst: #111827;
+      --subtekst: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: var(--tekst);
+    }
+
+    .pagina {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .topbalk {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--tekst);
+    }
+
+    .ondertitel {
+      margin: 0;
+      font-size: 15px;
+      color: var(--subtekst);
+    }
+
+    .terug-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      transition: background-color 0.15s ease;
+    }
+
+    .terug-link:hover {
+      background: #e2e8f0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kaart {
+      border: 2px solid var(--groen-donker);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .kaart-header {
+      background: var(--groen-donker);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .schema-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .kaart-footer {
+      margin: 0 18px 16px 18px;
+      padding-top: 10px;
+      border-top: 1px solid #9ca3af;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: var(--tekst);
+    }
+
+    .bol-tekst {
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header class="topbalk">
+      <div>
+        <h1 id="hoofdtitel"></h1>
+        <p id="subtitel" class="ondertitel"></p>
+      </div>
+      <a href="./index.html" class="terug-link">
+        <span aria-hidden="true">←</span>
+        <span>Terug naar tijdlijn</span>
+      </a>
+    </header>
+
+    <div id="schemaGrid" class="grid"></div>
+  </div>
+
+  <script>
+    /**
+     * Gegevens voor het vergelijkende bollenschema.
+     * Pas labels, coördinaten, kleuren of pijlen hier eenvoudig aan.
+     */
+    const SCHEMA_DATA = {
+      titel: 'Van één herkenbare uitvoeringslijn via GOB naar meerdere provinciale sturingslijnen',
+      subtitel: 'Schematische weergave van hoe natuurrealisatie organisatorisch is veranderd',
+      panelen: [
+        {
+          id: 'oorspronkelijk',
+          kop: 'Oorspronkelijk principe (ca. 2014–2019)',
+          voetnoot: 'De provincie organiseerde natuurrealisatie via GOB als centrale uitvoeringslijn, samen met de Werkeenheid en de manifestpartners.',
+          kader: null,
+          bollen: [
+            { id: 'provincie', label: ['Provincie'], x: 275, y: 115, r: 78, fill: '#0b4f1f', stroke: '#0b4f1f', textFill: '#ffffff', fontSize: 24 },
+            { id: 'werkeenheid', label: ['Werkeenheid'], x: 105, y: 265, r: 72, fill: '#a6e278', stroke: '#5c9e31', textFill: '#111827', fontSize: 19 },
+            { id: 'gob', label: ['GOB'], x: 275, y: 265, r: 74, fill: '#a6e278', stroke: '#5c9e31', textFill: '#111827', fontSize: 32 },
+            { id: 'manifest', label: ['Manifest-', 'partners'], x: 445, y: 265, r: 72, fill: '#e7f6d8', stroke: '#7cb342', textFill: '#111827', fontSize: 19 },
+            { id: 'natuurmakers', label: ['Natuur-', 'makers'], x: 275, y: 425, r: 68, fill: '#e7f6d8', stroke: '#7cb342', textFill: '#111827', fontSize: 21 }
+          ],
+          lijnen: [
+            { van: 'provincie', naar: 'gob', richting: 'enkel', stijl: 'dik' },
+            { van: 'werkeenheid', naar: 'gob', richting: 'dubbel', stijl: 'normaal' },
+            { van: 'gob', naar: 'manifest', richting: 'dubbel', stijl: 'normaal' },
+            { van: 'gob', naar: 'natuurmakers', richting: 'enkel', stijl: 'normaal' },
+            { van: 'werkeenheid', naar: 'natuurmakers', richting: 'enkel', stijl: 'boog-links' },
+            { van: 'natuurmakers', naar: 'manifest', richting: 'dubbel', stijl: 'boog-rechts' }
+          ]
+        },
+        {
+          id: 'huidig',
+          kop: 'Huidige situatie',
+          voetnoot: 'De provincie stuurt nu via meerdere afzonderlijke lijnen.',
+          kader: { x: 120, y: 18, w: 345, h: 175, label: 'Provincie' },
+          bollen: [
+            { id: 'progNatuur', label: ['Programma', 'Natuur'], x: 215, y: 122, r: 54, fill: '#e7f6d8', stroke: '#4d7c0f', textFill: '#111827', fontSize: 16 },
+            { id: 'grondbank', label: ['Brabantse', 'Grondbank /', 'MPO'], x: 375, y: 122, r: 56, fill: '#e7f6d8', stroke: '#4d7c0f', textFill: '#111827', fontSize: 15 },
+            { id: 'gga', label: ['GGA /', 'ALG /', 'gebiedsteams'], x: 482, y: 210, r: 78, fill: '#dcf5c7', stroke: '#4d7c0f', textFill: '#111827', fontSize: 19 },
+            { id: 'groenloket', label: ['Groenloket', '(voorheen', 'Werkeenheid)'], x: 92, y: 225, r: 58, fill: '#e7f6d8', stroke: '#4d7c0f', textFill: '#111827', fontSize: 13.5 },
+            { id: 'gob', label: ['GOB'], x: 295, y: 285, r: 66, fill: '#0b4f1f', stroke: '#0b4f1f', textFill: '#ffffff', fontSize: 28 },
+            { id: 'manifest', label: ['Manifest-', 'partners'], x: 482, y: 345, r: 56, fill: '#e7f6d8', stroke: '#4d7c0f', textFill: '#111827', fontSize: 16 },
+            { id: 'natuurmakers', label: ['Natuur-', 'makers'], x: 295, y: 445, r: 62, fill: '#e7f6d8', stroke: '#4d7c0f', textFill: '#111827', fontSize: 19 }
+          ],
+          lijnen: [
+            { van: 'progNatuur', naar: 'gob', richting: 'enkel', stijl: 'normaal' },
+            { van: 'grondbank', naar: 'gob', richting: 'enkel', stijl: 'normaal' },
+            { van: 'kaderOnder', naar: 'gob', richting: 'enkel', stijl: 'groen-dik' },
+            { van: 'groenloket', naar: 'gob', richting: 'enkel', stijl: 'normaal' },
+            { van: 'gga', naar: 'natuurmakers', richting: 'enkel', stijl: 'normaal' },
+            { van: 'gob', naar: 'manifest', richting: 'enkel', stijl: 'normaal' },
+            { van: 'gob', naar: 'natuurmakers', richting: 'enkel', stijl: 'normaal' },
+            { van: 'groenloket', naar: 'natuurmakers', richting: 'enkel', stijl: 'boog-links' },
+            { van: 'natuurmakers', naar: 'manifest', richting: 'dubbel', stijl: 'boog-rechts' }
+          ]
+        }
+      ]
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    /**
+     * Maakt een SVG-element aan met de opgegeven attributen.
+     */
+    function maakSvgElement(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    /**
+     * Berekent het punt op de omtrek van een cirkel richting een doelpositie.
+     */
+    function randPuntOpCirkel(bol, doelPunt) {
+      const dx = doelPunt.x - bol.x;
+      const dy = doelPunt.y - bol.y;
+      const len = Math.hypot(dx, dy) || 1;
+      return {
+        x: bol.x + (dx / len) * bol.r,
+        y: bol.y + (dy / len) * bol.r,
+      };
+    }
+
+    /**
+     * Voegt pijlpunt-markers toe aan het SVG `<defs>` element.
+     */
+    function maakMarkers(defs) {
+      const configs = [
+        { id: 'pijl-grijs', color: '#525252', size: 6 },
+        { id: 'pijl-dik', color: '#525252', size: 5 },
+        { id: 'pijl-groen', color: '#22a022', size: 4.5 },
+      ];
+      configs.forEach(({ id, color, size }) => {
+        const marker = maakSvgElement('marker', {
+          id,
+          viewBox: '0 0 10 10',
+          refX: '7.5',
+          refY: '5',
+          markerWidth: size,
+          markerHeight: size,
+          orient: 'auto-start-reverse',
+        }, defs);
+        maakSvgElement('path', { d: 'M 0 1.5 L 8.5 5 L 0 8.5 z', fill: color }, marker);
+      });
+    }
+
+    /**
+     * Tekent één vergelijkingskaart (Oorspronkelijk principe of Huidige situatie).
+     */
+    function renderPaneel(paneel) {
+      const kaart = document.createElement('section');
+      kaart.className = 'kaart';
+
+      const header = document.createElement('div');
+      header.className = 'kaart-header';
+      header.textContent = paneel.kop;
+      kaart.appendChild(header);
+
+      const svg = maakSvgElement('svg', { class: 'schema-svg', viewBox: '0 0 575 535' });
+      const defs = maakSvgElement('defs', {}, svg);
+      maakMarkers(defs);
+
+      const bolMap = Object.fromEntries(paneel.bollen.map((b) => [b.id, b]));
+
+      if (paneel.kader) {
+        maakSvgElement('rect', {
+          x: paneel.kader.x,
+          y: paneel.kader.y,
+          width: paneel.kader.w,
+          height: paneel.kader.h,
+          rx: 28,
+          ry: 28,
+          fill: '#c5ee9d',
+          stroke: '#4d7c0f',
+          'stroke-width': 2,
+        }, svg);
+
+        const kaderLabel = maakSvgElement('text', {
+          x: paneel.kader.x + paneel.kader.w / 2,
+          y: paneel.kader.y + 26,
+          fill: '#0b4f1f',
+          'font-size': 22,
+          'font-weight': 700,
+          'text-anchor': 'middle',
+        }, svg);
+        kaderLabel.textContent = paneel.kader.label;
+      }
+
+      const lijnenGroep = maakSvgElement('g', {}, svg);
+      const bollenGroep = maakSvgElement('g', {}, svg);
+
+      paneel.lijnen.forEach((lijn) => {
+        let start;
+        let eind;
+
+        if (lijn.van === 'kaderOnder' && paneel.kader) {
+          const doel = bolMap[lijn.naar];
+          if (!doel) return;
+          start = { x: paneel.kader.x + paneel.kader.w / 2, y: paneel.kader.y + paneel.kader.h };
+          eind = randPuntOpCirkel(doel, start);
+        } else {
+          const b1 = bolMap[lijn.van];
+          const b2 = bolMap[lijn.naar];
+          if (!b1 || !b2) return;
+          start = randPuntOpCirkel(b1, b2);
+          eind = randPuntOpCirkel(b2, b1);
+        }
+
+        let d;
+        if (lijn.stijl === 'boog-links') {
+          const cx = Math.min(start.x, eind.x) - 55;
+          const cy = (start.y + eind.y) / 2;
+          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
+        } else if (lijn.stijl === 'boog-rechts') {
+          const cx = Math.max(start.x, eind.x) + 55;
+          const cy = (start.y + eind.y) / 2;
+          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
+        } else {
+          d = `M ${start.x} ${start.y} L ${eind.x} ${eind.y}`;
+        }
+
+        const isGroenDik = lijn.stijl === 'groen-dik';
+        const isDik = lijn.stijl === 'dik';
+        const stroke = isGroenDik ? '#22a022' : '#525252';
+        const width = isGroenDik ? 8 : (isDik ? 5 : 2.5);
+        const markerEnd = isGroenDik ? 'url(#pijl-groen)' : (isDik ? 'url(#pijl-dik)' : 'url(#pijl-grijs)');
+        const markerStart = lijn.richting === 'dubbel' ? 'url(#pijl-grijs)' : null;
+
+        const attrs = {
+          d,
+          fill: 'none',
+          stroke,
+          'stroke-width': width,
+          'marker-end': markerEnd,
+        };
+        if (markerStart) attrs['marker-start'] = markerStart;
+        maakSvgElement('path', attrs, lijnenGroep);
+      });
+
+      paneel.bollen.forEach((bol) => {
+        const g = maakSvgElement('g', {}, bollenGroep);
+        maakSvgElement('circle', {
+          cx: bol.x,
+          cy: bol.y,
+          r: bol.r,
+          fill: bol.fill,
+          stroke: bol.stroke,
+          'stroke-width': 2,
+        }, g);
+
+        const regels = Array.isArray(bol.label) ? bol.label : [bol.label];
+        const regelHoogte = bol.fontSize * 1.18;
+        const startY = bol.y - ((regels.length - 1) * regelHoogte) / 2;
+
+        regels.forEach((regel, i) => {
+          const t = maakSvgElement('text', {
+            x: bol.x,
+            y: startY + i * regelHoogte,
+            fill: bol.textFill,
+            'font-size': bol.fontSize,
+            class: 'bol-tekst',
+          }, g);
+          t.textContent = regel;
+        });
+      });
+
+      kaart.appendChild(svg);
+
+      const footer = document.createElement('p');
+      footer.className = 'kaart-footer';
+      footer.textContent = paneel.voetnoot;
+      kaart.appendChild(footer);
+
+      return kaart;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const titelEl = document.getElementById('hoofdtitel');
+        const subtitelEl = document.getElementById('subtitel');
+        const gridEl = document.getElementById('schemaGrid');
+
+        if (titelEl) titelEl.textContent = SCHEMA_DATA.titel;
+        if (subtitelEl) subtitelEl.textContent = SCHEMA_DATA.subtitel;
+        if (gridEl) {
+          gridEl.innerHTML = '';
+          SCHEMA_DATA.panelen.forEach((p) => gridEl.appendChild(renderPaneel(p)));
+        }
+      } catch (err) {
+        console.error('Fout bij het tekenen van het bollenschema:', err);
+      }
+    });
+  </script>
+</body>
+</html>
