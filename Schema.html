@@ -143,14 +143,15 @@
           id: "beginjaren",
           kop: "Situatie beginjaren",
           voetnoot: "PH voetnoot",
-          kader: { x: 185, y: 18, w: 365, h: 176, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
+          kader: { x: 180, y: 18, w: 352, h: 180, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
           bollen: [
-            { id: "manifestTop", label: ["Manifest-", "partners"], x: 88, y: 122, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
-            { id: "progNatuurTop", label: ["Programma", "Natuur"], x: 232, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
-            { id: "mpoRechts", label: ["MPO"], x: 362, y: 132, r: 54, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
+            { id: "manifestTop", label: ["Manifest-", "partners"], x: 88, y: 132, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
+            { id: "progNatuurTop", label: ["Programma", "Natuur"], x: 238, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
+            { id: "mpoRechts", label: ["MPO"], x: 356, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
+            { id: "onzichtbareBol", label: [""], x: 474, y: 132, r: 52, onzichtbaar: true },
             { id: "werkeenheid", label: ["Werkeenheid"], x: 88, y: 295, r: 64, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
-            { id: "gob", label: ["GOB"], x: 232, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
-            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 232, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
+            { id: "gob", label: ["GOB"], x: 238, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 238, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
             { van: "manifestTop", naar: "progNatuurTop", richting: "dubbel", stijl: "dik" },
@@ -167,24 +168,38 @@
           id: "huidig",
           kop: "Huidige situatie",
           voetnoot: "PH voetnoot",
-          kader: { x: 185, y: 18, w: 365, h: 176, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
+          kader: { x: 180, y: 18, w: 352, h: 180, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
+          subkaders: [
+            {
+              x: 24,
+              y: 214,
+              w: 132,
+              h: 204,
+              label: ["Realisatie partners", "(vmg. manifest-", "partners)"],
+              fill: "#e7f6d8",
+              stroke: "#7cb342",
+              labelFill: "#111827"
+            }
+          ],
           bollen: [
-            { id: "progNatuur", label: ["Programma", "Natuur"], x: 212, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
-            { id: "grondbank", label: ["Brabantse", "Grondbank /", "MPO"], x: 342, y: 132, r: 54, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
-            { id: "gga", label: ["GGA /", "ALG /", "gebiedsteams"], x: 478, y: 145, r: 74, fill: "#dcf5c7", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18 },
-            { id: "realisatiePartners", label: ["Realisatie partners", "(vmg. manifest-", "partners) &", "Waterschappen"], x: 112, y: 278, r: 68, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 12.5 },
-            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 118, y: 425, r: 56, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 13 },
-            { id: "gob", label: ["GOB"], x: 335, y: 315, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
-            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 335, y: 462, r: 66, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 18, subSize: 11.5 }
+            { id: "progNatuur", label: ["Programma", "Natuur"], x: 238, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
+            { id: "grondbank", label: ["Brabantse", "Grondbank /", "MPO"], x: 356, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
+            { id: "gga", label: ["GGA /", "ALG /", "gebiedsteams"], x: 474, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
+            { id: "uitvoeringspartijen", label: ["Uitvoerings-", "partijen"], x: 90, y: 318, r: 36, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 10.5 },
+            { id: "waterschappen", label: ["Water-", "schappen"], x: 90, y: 382, r: 32, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 10 },
+            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 90, y: 478, r: 50, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 11.5 },
+            { id: "gob", label: ["GOB"], x: 238, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 238, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
             { van: "progNatuur", naar: "gob", richting: "enkel", stijl: "normaal" },
-            { van: "progNatuur", naar: "realisatiePartners", richting: "enkel", stijl: "normaal" },
+            { van: "progNatuur", naar: "uitvoeringspartijen", richting: "enkel", stijl: "normaal" },
+            { van: "progNatuur", naar: "waterschappen", richting: "enkel", stijl: "normaal" },
             { van: "grondbank", naar: "gob", richting: "enkel", stijl: "normaal" },
-            { van: "realisatiePartners", naar: "gob", richting: "enkel", stijl: "normaal" },
+            { van: "uitvoeringspartijen", naar: "gob", richting: "enkel", stijl: "normaal" },
             { van: "gob", naar: "groenloket", richting: "dubbel", stijl: "normaal" },
             { van: "groenloket", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
-            { van: "gga", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
+            { van: "gga", naar: "natuurmakers", richting: "enkel", stijl: "boog-rechts", buiging: 95 },
             { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "normaal" }
           ]
         }
@@ -262,6 +277,33 @@
         kaderLabel.textContent = paneel.kader.label;
       }
 
+      if (paneel.subkaders) {
+        paneel.subkaders.forEach(sk => {
+          el("rect", {
+            x: sk.x, y: sk.y,
+            width: sk.w, height: sk.h,
+            rx: 18, ry: 18,
+            fill: sk.fill || "#e7f6d8",
+            stroke: sk.stroke || "#7cb342",
+            "stroke-width": 2
+          }, svg);
+
+          const regels = Array.isArray(sk.label) ? sk.label : [sk.label];
+          regels.forEach((regel, i) => {
+            const t = el("text", {
+              x: sk.x + sk.w / 2,
+              y: sk.y + 16 + i * 12,
+              fill: sk.labelFill || "#111827",
+              "font-size": 10.5,
+              "font-weight": 700,
+              "text-anchor": "middle",
+              "dominant-baseline": "central"
+            }, svg);
+            t.textContent = regel;
+          });
+        });
+      }
+
       const lijnenGroep = el("g", {}, svg);
       const bollenGroep = el("g", {}, svg);
 
@@ -279,7 +321,19 @@
           eind = randPuntOpCirkel(b2, b1);
         }
 
-        const d = `M ${start.x} ${start.y} L ${eind.x} ${eind.y}`;
+        const offset = lijn.buiging || 60;
+        let d;
+        if (lijn.stijl === "boog-links") {
+          const cx = Math.min(start.x, eind.x) - offset;
+          const cy = (start.y + eind.y) / 2;
+          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
+        } else if (lijn.stijl === "boog-rechts") {
+          const cx = Math.max(start.x, eind.x) + offset;
+          const cy = (start.y + eind.y) / 2;
+          d = `M ${start.x} ${start.y} Q ${cx} ${cy} ${eind.x} ${eind.y}`;
+        } else {
+          d = `M ${start.x} ${start.y} L ${eind.x} ${eind.y}`;
+        }
 
         const isGroenDik = lijn.stijl === "groen-dik";
         const isDik = lijn.stijl === "dik";
@@ -300,6 +354,8 @@
       });
 
       paneel.bollen.forEach(bol => {
+        if (bol.onzichtbaar) return;
+
         const g = el("g", {}, bollenGroep);
         el("circle", {
           cx: bol.x, cy: bol.y, r: bol.r,
