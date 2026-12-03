@@ -145,20 +145,20 @@
           voetnoot: "PH voetnoot",
           kader: { x: 180, y: 18, w: 352, h: 180, label: "Provincie", fill: "#c5ee9d", labelFill: "#0b4f1f" },
           bollen: [
-            { id: "manifestTop", label: ["Manifest-", "partners"], x: 88, y: 132, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
             { id: "progNatuurTop", label: ["Programma", "Natuur"], x: 238, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 15.5 },
             { id: "mpoRechts", label: ["MPO"], x: 356, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
             { id: "onzichtbareBol", label: [""], x: 474, y: 132, r: 52, onzichtbaar: true },
-            { id: "werkeenheid", label: ["Werkeenheid"], x: 88, y: 295, r: 64, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
-            { id: "gob", label: ["GOB"], x: 238, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "werkeenheid", label: ["Werkeenheid"], x: 238, y: 295, r: 64, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
+            { id: "gob", label: ["GOB"], x: 356, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "manifestTop", label: ["Manifest-", "partners"], x: 88, y: 345, r: 64, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 17 },
             { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 238, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
-            { van: "manifestTop", naar: "progNatuurTop", richting: "dubbel", stijl: "dik" },
-            { van: "manifestTop", naar: "werkeenheid", richting: "enkel", stijl: "dik" },
             { van: "progNatuurTop", naar: "werkeenheid", richting: "enkel", stijl: "normaal" },
             { van: "progNatuurTop", naar: "gob", richting: "enkel", stijl: "dik" },
             { van: "gob", naar: "mpoRechts", richting: "dubbel", stijl: "normaal" },
+            { van: "manifestTop", naar: "werkeenheid", richting: "enkel", stijl: "dik" },
+            { van: "manifestTop", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
             { van: "werkeenheid", naar: "gob", richting: "dubbel", stijl: "normaal" },
             { van: "werkeenheid", naar: "natuurmakers", richting: "enkel", stijl: "normaal" },
             { van: "gob", naar: "natuurmakers", richting: "enkel", stijl: "normaal" }
@@ -187,9 +187,9 @@
             { id: "gga", label: ["GGA /", "ALG /", "gebiedsteams"], x: 474, y: 132, r: 52, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 14.5 },
             { id: "uitvoeringspartijen", label: ["Uitvoerings-", "partijen"], x: 90, y: 318, r: 36, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 10.5 },
             { id: "waterschappen", label: ["Water-", "schappen"], x: 90, y: 382, r: 32, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 10 },
-            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 90, y: 478, r: 50, fill: "#e7f6d8", stroke: "#4d7c0f", textFill: "#111827", fontSize: 11.5 },
-            { id: "gob", label: ["GOB"], x: 238, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
-            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 238, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
+            { id: "groenloket", label: ["Groenloket", "(voorheen", "Werkeenheid)"], x: 238, y: 295, r: 64, fill: "#a6e278", stroke: "#5c9e31", textFill: "#111827", fontSize: 17 },
+            { id: "gob", label: ["GOB"], x: 356, y: 295, r: 64, fill: "#0b4f1f", stroke: "#0b4f1f", textFill: "#ffffff", fontSize: 28 },
+            { id: "natuurmakers", label: ["Natuur-", "makers", "incl. Manifestpartijen"], x: 356, y: 455, r: 68, fill: "#e7f6d8", stroke: "#7cb342", textFill: "#111827", fontSize: 18, subSize: 11.5 }
           ],
           lijnen: [
             { van: "progNatuur", naar: "gob", richting: "enkel", stijl: "normaal" },
